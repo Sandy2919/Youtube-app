@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube 影片搜尋器</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-youtube"></i> YouTube 影片搜尋器</h1>
+            <p>搜尋並篩選 YouTube 影片，支援匯出至 Excel</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-form">
+                <div class="search-header">
+                    <h3>YouTube 影片搜尋與篩選</h3>
+                    <p>支援關鍵字搜尋 + 多重篩選條件，或單純探索熱門影片</p>
+                </div>
+                
+                <div class="keyword-section">
+                    <div class="input-group">
+                        <input type="text" id="searchInput" placeholder="輸入關鍵字（可選填）..." />
+                        <div class="search-mode-indicator">
+                            <span id="searchModeText">探索模式</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="categoryFilter">影片分類:</label>
+                        <select id="categoryFilter">
+                            <option value="">所有分類</option>
+                            <option value="1">電影與動畫</option>
+                            <option value="2">汽車與車輛</option>
+                            <option value="10">音樂</option>
+                            <option value="15">寵物與動物</option>
+                            <option value="17">運動</option>
+                            <option value="19">旅遊與活動</option>
+                            <option value="20">遊戲</option>
+                            <option value="22">人物與網誌</option>
+                            <option value="23">喜劇</option>
+                            <option value="24">娛樂</option>
+                            <option value="25">新聞與政治</option>
+                            <option value="26">操作說明與風格</option>
+                            <option value="27">教育</option>
+                            <option value="28">科學與技術</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="timeFilter">上傳時間:</label>
+                        <select id="timeFilter">
+                            <option value="">不限制（熱門影片）</option>
+                            <option value="1h">1小時內</option>
+                            <option value="3h">3小時內</option>
+                            <option value="6h">6小時內</option>
+                            <option value="12h">12小時內</option>
+                            <option value="24h">24小時內</option>
+                            <option value="3d">3天內</option>
+                            <option value="5d">5天內</option>
+                            <option value="7d">7天內</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="viewsFilter">觀看次數:</label>
+                        <select id="viewsFilter">
+                            <option value="0">不限制</option>
+                            <option value="1000">大於 1,000 次</option>
+                            <option value="5000">大於 5,000 次</option>
+                            <option value="10000">大於 10,000 次</option>
+                            <option value="50000">大於 50,000 次</option>
+                            <option value="100000">大於 100,000 次</option>
+                            <option value="500000">大於 500,000 次</option>
+                            <option value="1000000">大於 1,000,000 次</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="durationFilter">影片長度:</label>
+                        <select id="durationFilter">
+                            <option value="">不限制</option>
+                            <option value="short">短影音 (Shorts)：60秒以下</option>
+                            <option value="medium">短片：1-5分鐘</option>
+                            <option value="medium-long">中等長度：5-20分鐘</option>
+                            <option value="long">長影片：20分鐘以上</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="search-button-container">
+                    <button id="searchBtn" class="btn-primary">
+                        <i class="fas fa-search"></i> <span id="searchBtnText">開始搜尋</span>
+                    </button>
+                </div>
+                
+                <div class="search-modes-info">
+                    <div class="mode-info">
+                        <h4>搜尋模式說明</h4>
+                        <ul>
+                            <li><strong>探索模式</strong>：無關鍵字，純篩選條件瀏覽熱門影片</li>
+                            <li><strong>關鍵字搜尋</strong>：有關鍵字，可搭配篩選條件精確搜尋</li>
+                            <li><strong>混合搜尋</strong>：關鍵字 + 多重篩選條件的精準搜尋</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="api-key-section">
+            <div class="api-key-input">
+                <label for="apiKey">YouTube API 金鑰:</label>
+                <input type="password" id="apiKey" placeholder="請輸入您的 YouTube Data API v3 金鑰" />
+                <button id="saveApiKey" class="btn-secondary">儲存</button>
+            </div>
+            <div class="api-help">
+                <i class="fas fa-info-circle"></i>
+                <a href="https://console.developers.google.com/" target="_blank">如何取得 API 金鑰？</a>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <div class="results-header" style="display: none;">
+                <div class="results-info">
+                    <span id="resultsCount">找到 0 個結果</span>
+                    <button id="exportBtn" class="btn-export" style="display: none;">
+                        <i class="fas fa-file-excel"></i> 匯出至 Excel
+                    </button>
+                </div>
+            </div>
+            
+            <div id="loadingSpinner" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>搜尋中...</p>
+            </div>
+            
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span></span>
+            </div>
+            
+            <div id="resultsContainer" class="results-grid"></div>
+            
+            <div class="pagination" style="display: none;">
+                <button id="prevPage" class="btn-page" disabled>上一頁</button>
+                <span id="pageInfo">第 1 頁</span>
+                <button id="nextPage" class="btn-page">下一頁</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>使用說明</h3>
+            <ul>
+                <li>首先設定您的 YouTube Data API v3 金鑰</li>
+                <li>選擇影片分類（可選）</li>
+                <li>選擇上傳時間範圍</li>
+                <li>選擇觀看次數篩選條件（可選）</li>
+                <li>點擊「開始篩選」按鈕瀏覽熱門影片</li>
+                <li>篩選結果可匯出為 Excel 檔案</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="js/youtube-api.js"></script>
+    <script src="js/excel-export.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
